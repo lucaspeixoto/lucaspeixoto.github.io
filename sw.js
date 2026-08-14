@@ -1,4 +1,4 @@
-const CACHE_NAME = "solorpg-cache-v2";
+const CACHE_NAME = "solorpg-cache-v2.1"; // Nome do cache, altere a versão para forçar atualização
 const urlsToCache = [
     "/",
     "css/style.css",
