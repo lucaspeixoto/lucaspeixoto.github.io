@@ -3773,54 +3773,116 @@ $( document ).ready(function() {
             case "Saffron":
 
                 lider = {
-                    imglider: "",
-                    imginsignia: "",
-                    lider: "",
-                    insignia: "",
+                    imglider: "https://archives.bulbagarden.net/media/upload/7/78/Lets_Go_Pikachu_Eevee_Sabrina.png",
+                    imginsignia: "https://archives.bulbagarden.net/media/upload/6/6b/Marsh_Badge.png",
+                    lider: "Sabrina",
+                    insignia: "Lama",
                     pokemons: [
+                        {nivel:"38",nome:'Kadabra',tipo:'Psíquico',fraqueza:'Fantasma, Noturno e Inseto',num:'064',evo:'1'},
+                        {nivel:"37",nome:'Mr. Mime',tipo:'Fada Psíquico',fraqueza:'Fantasma, Metálico e Venenoso',num:'122',evo:'0'},
+                        {nivel:"38",nome:'Venomoth',tipo:'Inseto Venenoso',fraqueza:'Fogo, Psíquico, Voador e Pedra',num:'049',evo:'1'},
+                        {nivel:"43",nome:'Alakazam',tipo:'Psíquico',fraqueza:'Fantasma, Noturno e Inseto',num:'065',evo:'2'},
                     ]
                 };
 
-                pkmn = lider.pokemons[0];
-                nivelPkmn = lider.pokemons[0].nivel;
-                poderPkmn = calculaPoder(pkmn,nivelPkmn);
-                nivel = nivelHabilidade(pkmn.nome,Number(nivelPkmn));
-                habil = buscaHabilidade(pkmn.nome,Number(nivel));
+                var treinadores = [
+                    {
+                        nome: 'Treinador Psíquico Cameron',
+                        pokemons: [
+                            {nivel:"24",nome:'Slowpoke',tipo:'Água Psíquico',fraqueza:'Fantasma, Noturno, Grama, Elétrico e Inseto',num:'079',evo:'0'},
+                            {nivel:"33",nome:'Slowpoke',tipo:'Água Psíquico',fraqueza:'Fantasma, Noturno, Grama, Elétrico e Inseto',num:'079',evo:'0'},
+                            {nivel:"33",nome:'Slowbro',tipo:'Água Psíquico',fraqueza:'Fantasma, Noturno, Grama, Elétrico e Inseto',num:'080',evo:'1'},
+                        ]
+                    },
+                    {
+                        nome: 'Treinador Psíquico Tyron',
+                        pokemons: [
+                            {nivel:"34",nome:'Mr. Mime',tipo:'Fada Psíquico',fraqueza:'Fantasma, Metálico e Venenoso',num:'122',evo:'0'},
+                            {nivel:"34",nome:'Kadabra',tipo:'Psíquico',fraqueza:'Fantasma, Noturno e Inseto',num:'064',evo:'1'},
+                        ]
+                    },
+                    {
+                        nome: 'Treinadora Canalizadora Stacy',
+                        pokemons: [
+                            {nivel:"38",nome:'Haunter',tipo:'Fantasma Venenoso',fraqueza:'Fantasma, Noturno, Psíquico e Terrestre',num:'093',evo:'1'},
+                        ]
+                    },
+                    {
+                        nome: 'Treinador Psíquico Preston',
+                        pokemons: [
+                            {nivel:"38",nome:'Slowbro',tipo:'Água Psíquico',fraqueza:'Fantasma, Noturno, Grama, Elétrico e Inseto',num:'080',evo:'1'},
+                        ]
+                    },
+                    {
+                        nome: 'Treinadora Canalizadora Amanda',
+                        pokemons: [
+                            {nivel:"34",nome:'Gastly',tipo:'Fantasma Venenoso',fraqueza:'Fantasma, Noturno, Psíquico e Terrestre',num:'092',evo:'0'},
+                            {nivel:"34",nome:'Haunter',tipo:'Fantasma Venenoso',fraqueza:'Fantasma, Noturno, Psíquico e Terrestre',num:'093',evo:'1'},
+                        ]
+                    },
+                    {
+                        nome: 'Treinadora Canalizadora Tasha',
+                        pokemons: [
+                            {nivel:"33",nome:'Gastly',tipo:'Fantasma Venenoso',fraqueza:'Fantasma, Noturno, Psíquico e Terrestre',num:'092',evo:'0'},
+                            {nivel:"33",nome:'Gastly',tipo:'Fantasma Venenoso',fraqueza:'Fantasma, Noturno, Psíquico e Terrestre',num:'092',evo:'0'},
+                            {nivel:"33",nome:'Haunter',tipo:'Fantasma Venenoso',fraqueza:'Fantasma, Noturno, Psíquico e Terrestre',num:'093',evo:'1'},
+                        ]
+                    },
+                    {
+                        nome: 'Treinador Psíquico Johan',
+                        pokemons: [
+                            {nivel:"31",nome:'Kadabra',tipo:'Psíquico',fraqueza:'Fantasma, Noturno e Inseto',num:'064',evo:'1'},
+                            {nivel:"31",nome:'Mr. Mime',tipo:'Fada Psíquico',fraqueza:'Fantasma, Metálico e Venenoso',num:'122',evo:'0'},
+                            {nivel:"31",nome:'Slowpoke',tipo:'Água Psíquico',fraqueza:'Fantasma, Noturno, Grama, Elétrico e Inseto',num:'079',evo:'0'},
+                            {nivel:"31",nome:'Kadabra',tipo:'Psíquico',fraqueza:'Fantasma, Noturno e Inseto',num:'064',evo:'1'},
+                        ]
+                    }
+                ];
 
-                imagens = imagens + '<img width=150 src=https://assets.pokemon.com/assets/cms2/img/pokedex/full/'+pkmn.num+'.png>';
-                pokemons = pokemons + '<br><strong>'+pkmn.nome+'</strong><br>Nível '+nivelPkmn+' / '+pkmn.tipo+' / Ataque '+poderPkmn.atk+'d6 / PVs '+stress(poderPkmn.pv,poderPkmn.pv)+'<br><i>Fraquezas:</i> '+pkmn.fraqueza+'<br><i>Habilidade:</i> '+habil.nome+' ('+habil.tipo+') '+'- '+habil.desc+pokemonConditions()+'<br>';
+                function montarPokemonGinasio(pkmn) {
+                    var nivelPkmn = pkmn.nivel;
+                    var poderPkmn = calculaPoder(pkmn,nivelPkmn);
+                    var nivel = nivelHabilidade(pkmn.nome,Number(nivelPkmn));
+                    var habil = buscaHabilidade(pkmn.nome,Number(nivel));
 
-                $('.boxPokemon').prepend(
+                    imagens = imagens + '<img width=150 src=https://assets.pokemon.com/assets/cms2/img/pokedex/full/'+pkmn.num+'.png>';
+                    pokemons = pokemons + '<br><strong>'+pkmn.nome+'</strong><br>Nível '+nivelPkmn+' / '+pkmn.tipo+' / Ataque '+poderPkmn.atk+'d6 / PVs '+stress(poderPkmn.pv,poderPkmn.pv)+'<br><i>Fraquezas:</i> '+pkmn.fraqueza+'<br><i>Habilidade:</i> '+habil.nome+' ('+habil.tipo+') '+'- '+habil.desc+pokemonConditions()+'<br>';
+                }
+
+                // Monta os Pokémon e os dados da Líder Sabrina.
+                for (var i = 0; i < lider.pokemons.length; i++) {
+                    montarPokemonGinasio(lider.pokemons[i]);
+                }
+
+                var htmlLider = '<div class="boxNPC">'+
                     '<center><img style="vertical-align: bottom;" width=60 src='+lider.imginsignia+'> <img height=284 src='+lider.imglider+'></center>'+
                     '<br><strong>Líder: </strong>'+lider.lider+
                     '<br><strong>Insígnia: </strong>'+lider.insignia+
                     '<center>'+imagens+'</center>'+pokemons+
-                '</div><br>');
+                    '</div><br>';
 
                 imagens = '';
                 pokemons = '';
 
-                desafiante = {
-                    pokemons: [
-                    ]
-                };
+                // Monta os treinadores do ginásio.
+                var htmlTreinadores = '';
+                for (var i = 0; i < treinadores.length; i++) {
+                    for (var j = 0; j < treinadores[i].pokemons.length; j++) {
+                        montarPokemonGinasio(treinadores[i].pokemons[j]);
+                    }
 
-                nomeDesafiante = '';
-                pkmn = desafiante.pokemons[0];
-                nivelPkmn = desafiante.pokemons[0].nivel;
-                poderPkmn = calculaPoder(pkmn,nivelPkmn);
-                nivel = nivelHabilidade(pkmn.nome,Number(nivelPkmn));
-                habil = buscaHabilidade(pkmn.nome,Number(nivel));
+                    htmlTreinadores = htmlTreinadores +
+                        '<div class="boxNPC"><strong>'+treinadores[i].nome+':</strong><br><center>'+imagens+'</center>'+pokemons+'</div><br>';
 
-                imagens = imagens + '<img width=150 src=https://assets.pokemon.com/assets/cms2/img/pokedex/full/'+pkmn.num+'.png>';
-                pokemons = pokemons + '<br><strong>'+pkmn.nome+'</strong><br>Nível '+nivelPkmn+' / '+pkmn.tipo+' / Ataque '+poderPkmn.atk+'d6 / PVs '+stress(poderPkmn.pv,poderPkmn.pv)+'<br><i>Fraquezas:</i> '+pkmn.fraqueza+'<br><i>Habilidade:</i> '+habil.nome+' ('+habil.tipo+') '+'- '+habil.desc+pokemonConditions()+'<br>';
-
-                $('.boxPokemon').prepend('<div class="boxNPC"><strong>'+nomeDesafiante+':</strong><br><center>'+imagens+'</center>'+pokemons+'</div><br>');
+                    imagens = '';
+                    pokemons = '';
+                }
 
                 $('.boxPokemon').prepend(
-                '<div class="boxNPC">'+
-                  '<h5 style="background-color: #ccc; border-radius: 5px; padding: 5px;"> <i class="fa fa-star"></i> Derrote todos os treinadores antes da Líder</h5>'+
-                '</div>');
+                    '<div class="boxNPC">'+
+                    '<h5 style="background-color: #ccc; border-radius: 5px; padding: 5px;"> <i class="fa fa-star"></i> Derrote todos os treinadores antes da Líder</h5>'+
+                    '</div>'+htmlTreinadores+htmlLider
+                );
 
                 break;
             case "Cinnabar":
