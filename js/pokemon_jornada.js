@@ -3498,8 +3498,8 @@ $( document ).ready(function() {
             case "Celadon":
 
                 lider = {
-                    imglider: "https://cdn2.bulbagarden.net/upload/5/5e/Lets_Go_Pikachu_Eevee_Erika.png",
-                    imginsignia: "https://cdn2.bulbagarden.net/upload/4/4b/Rainbow_Badge.png",
+                    imglider: "https://archives.bulbagarden.net/media/upload/4/47/Lets_Go_Pikachu_Eevee_Erika.png",
+                    imginsignia: "https://archives.bulbagarden.net/media/upload/b/b5/Rainbow_Badge.png",
                     lider: "Erika",
                     insignia: "Arco-Íris",
                     pokemons: [
