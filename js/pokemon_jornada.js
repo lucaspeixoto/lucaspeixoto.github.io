@@ -3498,54 +3498,117 @@ $( document ).ready(function() {
             case "Celadon":
 
                 lider = {
-                    imglider: "",
-                    imginsignia: "",
-                    lider: "",
-                    insignia: "",
+                    imglider: "https://cdn2.bulbagarden.net/upload/5/5e/Lets_Go_Pikachu_Eevee_Erika.png",
+                    imginsignia: "https://cdn2.bulbagarden.net/upload/4/4b/Rainbow_Badge.png",
+                    lider: "Erika",
+                    insignia: "Arco-Íris",
                     pokemons: [
+                        {nivel:"29",nome:'Victreebel',tipo:'Grama Venenoso',fraqueza:'Fogo, Psíquico, Voador e Gelo',num:'071',evo:'2'},
+                        {nivel:"24",nome:'Tangela',tipo:'Grama',fraqueza:'Fogo, Voador, Inseto, Venenoso e Gelo',num:'114',evo:'0'},
+                        {nivel:"29",nome:'Vileplume',tipo:'Grama Venenoso',fraqueza:'Fogo, Psíquico, Voador e Gelo',num:'045',evo:'2'},
                     ]
                 };
 
-                pkmn = lider.pokemons[0];
-                nivelPkmn = lider.pokemons[0].nivel;
-                poderPkmn = calculaPoder(pkmn,nivelPkmn);
-                nivel = nivelHabilidade(pkmn.nome,Number(nivelPkmn));
-                habil = buscaHabilidade(pkmn.nome,Number(nivel));
+                var treinadores = [
+                    {
+                        nome: 'Treinadora Bela Tamia',
+                        pokemons: [
+                            {nivel:"24",nome:'Bellsprout',tipo:'Grama Venenoso',fraqueza:'Fogo, Psíquico, Voador e Gelo',num:'069',evo:'0'},
+                            {nivel:"24",nome:'Bellsprout',tipo:'Grama Venenoso',fraqueza:'Fogo, Psíquico, Voador e Gelo',num:'069',evo:'0'},
+                        ]
+                    },
+                    {
+                        nome: 'Treinadora Garota Kay',
+                        pokemons: [
+                            {nivel:"23",nome:'Bellsprout',tipo:'Grama Venenoso',fraqueza:'Fogo, Psíquico, Voador e Gelo',num:'069',evo:'0'},
+                            {nivel:"23",nome:'Weepinbell',tipo:'Grama Venenoso',fraqueza:'Fogo, Psíquico, Voador e Gelo',num:'070',evo:'1'},
+                        ]
+                    },
+                    {
+                        nome: 'Treinadora Bela Bridget',
+                        pokemons: [
+                            {nivel:"21",nome:'Oddish',tipo:'Grama Venenoso',fraqueza:'Fogo, Psíquico, Voador e Gelo',num:'043',evo:'0'},
+                            {nivel:"21",nome:'Oddish',tipo:'Grama Venenoso',fraqueza:'Fogo, Psíquico, Voador e Gelo',num:'043',evo:'0'},
+                            {nivel:"21",nome:'Bellsprout',tipo:'Grama Venenoso',fraqueza:'Fogo, Psíquico, Voador e Gelo',num:'069',evo:'0'},
+                            {nivel:"21",nome:'Bellsprout',tipo:'Grama Venenoso',fraqueza:'Fogo, Psíquico, Voador e Gelo',num:'069',evo:'0'},
+                        ]
+                    },
+                    {
+                        nome: 'Treinadora Fã de piquenique Tina',
+                        pokemons: [
+                            {nivel:"24",nome:'Bulbasaur',tipo:'Grama Venenoso',fraqueza:'Fogo, Psíquico, Voador e Gelo',num:'001',evo:'0'},
+                            {nivel:"24",nome:'Ivysaur',tipo:'Grama Venenoso',fraqueza:'Fogo, Psíquico, Voador e Gelo',num:'002',evo:'1'},
+                        ]
+                    },
+                    {
+                        nome: 'Treinadora Legal Mary',
+                        pokemons: [
+                            {nivel:"22",nome:'Bellsprout',tipo:'Grama Venenoso',fraqueza:'Fogo, Psíquico, Voador e Gelo',num:'069',evo:'0'},
+                            {nivel:"22",nome:'Oddish',tipo:'Grama Venenoso',fraqueza:'Fogo, Psíquico, Voador e Gelo',num:'043',evo:'0'},
+                            {nivel:"22",nome:'Weepinbell',tipo:'Grama Venenoso',fraqueza:'Fogo, Psíquico, Voador e Gelo',num:'070',evo:'1'},
+                            {nivel:"22",nome:'Gloom',tipo:'Grama Venenoso',fraqueza:'Fogo, Psíquico, Voador e Gelo',num:'044',evo:'1'},
+                            {nivel:"22",nome:'Ivysaur',tipo:'Grama Venenoso',fraqueza:'Fogo, Psíquico, Voador e Gelo',num:'002',evo:'1'},
+                        ]
+                    },
+                    {
+                        nome: 'Treinadora Bela Lori',
+                        pokemons: [
+                            {nivel:"24",nome:'Exeggcute',tipo:'Grama Psíquico',fraqueza:'Inseto, Fogo, Voador, Venenoso, Fantasma e Gelo',num:'102',evo:'0'},
+                        ]
+                    },
+                    {
+                        nome: 'Treinadora Garota Lisa',
+                        pokemons: [
+                            {nivel:"23",nome:'Oddish',tipo:'Grama Venenoso',fraqueza:'Fogo, Psíquico, Voador e Gelo',num:'043',evo:'0'},
+                            {nivel:"23",nome:'Gloom',tipo:'Grama Venenoso',fraqueza:'Fogo, Psíquico, Voador e Gelo',num:'044',evo:'1'},
+                        ]
+                    }
+                ];
 
-                imagens = imagens + '<img width=150 src=https://assets.pokemon.com/assets/cms2/img/pokedex/full/'+pkmn.num+'.png>';
-                pokemons = pokemons + '<br><strong>'+pkmn.nome+'</strong><br>Nível '+nivelPkmn+' / '+pkmn.tipo+' / Ataque '+poderPkmn.atk+'d6 / PVs '+stress(poderPkmn.pv,poderPkmn.pv)+'<br><i>Fraquezas:</i> '+pkmn.fraqueza+'<br><i>Habilidade:</i> '+habil.nome+' ('+habil.tipo+') '+'- '+habil.desc+pokemonConditions()+'<br>';
+                function montarPokemonGinasio(pkmn) {
+                    var nivelPkmn = pkmn.nivel;
+                    var poderPkmn = calculaPoder(pkmn,nivelPkmn);
+                    var nivel = nivelHabilidade(pkmn.nome,Number(nivelPkmn));
+                    var habil = buscaHabilidade(pkmn.nome,Number(nivel));
 
-                $('.boxPokemon').prepend(
+                    imagens = imagens + '<img width=150 src=https://assets.pokemon.com/assets/cms2/img/pokedex/full/'+pkmn.num+'.png>';
+                    pokemons = pokemons + '<br><strong>'+pkmn.nome+'</strong><br>Nível '+nivelPkmn+' / '+pkmn.tipo+' / Ataque '+poderPkmn.atk+'d6 / PVs '+stress(poderPkmn.pv,poderPkmn.pv)+'<br><i>Fraquezas:</i> '+pkmn.fraqueza+'<br><i>Habilidade:</i> '+habil.nome+' ('+habil.tipo+') '+'- '+habil.desc+pokemonConditions()+'<br>';
+                }
+
+                // Monta os Pokémon e os dados da Líder Erika.
+                for (var i = 0; i < lider.pokemons.length; i++) {
+                    montarPokemonGinasio(lider.pokemons[i]);
+                }
+
+                var htmlLider = '<div class="boxNPC">'+
                     '<center><img style="vertical-align: bottom;" width=60 src='+lider.imginsignia+'> <img height=284 src='+lider.imglider+'></center>'+
                     '<br><strong>Líder: </strong>'+lider.lider+
                     '<br><strong>Insígnia: </strong>'+lider.insignia+
                     '<center>'+imagens+'</center>'+pokemons+
-                '</div><br>');
+                    '</div><br>';
 
                 imagens = '';
                 pokemons = '';
 
-                desafiante = {
-                    pokemons: [
-                    ]
-                };
+                // Monta os treinadores do ginásio.
+                var htmlTreinadores = '';
+                for (var i = 0; i < treinadores.length; i++) {
+                    for (var j = 0; j < treinadores[i].pokemons.length; j++) {
+                        montarPokemonGinasio(treinadores[i].pokemons[j]);
+                    }
 
-                nomeDesafiante = '';
-                pkmn = desafiante.pokemons[0];
-                nivelPkmn = desafiante.pokemons[0].nivel;
-                poderPkmn = calculaPoder(pkmn,nivelPkmn);
-                nivel = nivelHabilidade(pkmn.nome,Number(nivelPkmn));
-                habil = buscaHabilidade(pkmn.nome,Number(nivel));
+                    htmlTreinadores = htmlTreinadores +
+                        '<div class="boxNPC"><strong>'+treinadores[i].nome+':</strong><br><center>'+imagens+'</center>'+pokemons+'</div><br>';
 
-                imagens = imagens + '<img width=150 src=https://assets.pokemon.com/assets/cms2/img/pokedex/full/'+pkmn.num+'.png>';
-                pokemons = pokemons + '<br><strong>'+pkmn.nome+'</strong><br>Nível '+nivelPkmn+' / '+pkmn.tipo+' / Ataque '+poderPkmn.atk+'d6 / PVs '+stress(poderPkmn.pv,poderPkmn.pv)+'<br><i>Fraquezas:</i> '+pkmn.fraqueza+'<br><i>Habilidade:</i> '+habil.nome+' ('+habil.tipo+') '+'- '+habil.desc+pokemonConditions()+'<br>';
-
-                $('.boxPokemon').prepend('<div class="boxNPC"><strong>'+nomeDesafiante+':</strong><br><center>'+imagens+'</center>'+pokemons+'</div><br>');
+                    imagens = '';
+                    pokemons = '';
+                }
 
                 $('.boxPokemon').prepend(
-                '<div class="boxNPC">'+
-                  '<h5 style="background-color: #ccc; border-radius: 5px; padding: 5px;"> <i class="fa fa-star"></i> Derrote todos os treinadores antes da Líder</h5>'+
-                '</div>');
+                    '<div class="boxNPC">'+
+                    '<h5 style="background-color: #ccc; border-radius: 5px; padding: 5px;"> <i class="fa fa-star"></i> Derrote todos os treinadores antes da Líder</h5>'+
+                    '</div>'+htmlTreinadores+htmlLider
+                );
 
                 break;
             case "Fuschia":
