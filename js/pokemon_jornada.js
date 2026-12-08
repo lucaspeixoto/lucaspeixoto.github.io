@@ -3611,57 +3611,113 @@ $( document ).ready(function() {
                 );
 
                 break;
-            case "Fuschia":
+            case "Fuchsia":
 
                 lider = {
-                    imglider: "",
-                    imginsignia: "",
-                    lider: "",
-                    insignia: "",
+                    imglider: "https://archives.bulbagarden.net/media/upload/f/f4/Lets_Go_Pikachu_Eevee_Koga.png",
+                    imginsignia: "https://archives.bulbagarden.net/media/upload/7/7d/Soul_Badge.png",
+                    lider: "Koga",
+                    insignia: "Alma",
                     pokemons: [
+                        {nivel:"37",nome:'Koffing',tipo:'Venenoso',fraqueza:'Psíquico e Terrestre',num:'109',evo:'0'},
+                        {nivel:"39",nome:'Muk',tipo:'Venenoso',fraqueza:'Psíquico e Terrestre',num:'089',evo:'1'},
+                        {nivel:"37",nome:'Koffing',tipo:'Venenoso',fraqueza:'Psíquico e Terrestre',num:'109',evo:'0'},
+                        {nivel:"43",nome:'Weezing',tipo:'Venenoso',fraqueza:'Psíquico e Terrestre',num:'110',evo:'1'},
                     ]
                 };
 
-                pkmn = lider.pokemons[0];
-                nivelPkmn = lider.pokemons[0].nivel;
-                poderPkmn = calculaPoder(pkmn,nivelPkmn);
-                nivel = nivelHabilidade(pkmn.nome,Number(nivelPkmn));
-                habil = buscaHabilidade(pkmn.nome,Number(nivel));
+                var treinadores = [
+                    {
+                        nome: 'Treinador Malabarista Nate',
+                        pokemons: [
+                            {nivel:"34",nome:'Drowzee',tipo:'Psíquico',fraqueza:'Fantasma, Noturno e Inseto',num:'096',evo:'0'},
+                            {nivel:"34",nome:'Kadabra',tipo:'Psíquico',fraqueza:'Fantasma, Noturno e Inseto',num:'064',evo:'1'},
+                        ]
+                    },
+                    {
+                        nome: 'Treinador Malabarista Kayden',
+                        pokemons: [
+                            {nivel:"38",nome:'Hypno',tipo:'Psíquico',fraqueza:'Fantasma, Noturno e Inseto',num:'097',evo:'1'},
+                        ]
+                    },
+                    {
+                        nome: 'Treinador Malabarista Kirk',
+                        pokemons: [
+                            {nivel:"31",nome:'Drowzee',tipo:'Psíquico',fraqueza:'Fantasma, Noturno e Inseto',num:'096',evo:'0'},
+                            {nivel:"31",nome:'Drowzee',tipo:'Psíquico',fraqueza:'Fantasma, Noturno e Inseto',num:'096',evo:'0'},
+                            {nivel:"31",nome:'Kadabra',tipo:'Psíquico',fraqueza:'Fantasma, Noturno e Inseto',num:'064',evo:'1'},
+                            {nivel:"31",nome:'Drowzee',tipo:'Psíquico',fraqueza:'Fantasma, Noturno e Inseto',num:'096',evo:'0'},
+                        ]
+                    },
+                    {
+                        nome: 'Treinador Domador Edgar',
+                        pokemons: [
+                            {nivel:"33",nome:'Arbok',tipo:'Venenoso',fraqueza:'Psíquico e Terrestre',num:'024',evo:'1'},
+                            {nivel:"33",nome:'Arbok',tipo:'Venenoso',fraqueza:'Psíquico e Terrestre',num:'024',evo:'1'},
+                            {nivel:"33",nome:'Sandslash',tipo:'Terrestre',fraqueza:'Água, Grama e Gelo',num:'028',evo:'1'},
+                        ]
+                    },
+                    {
+                        nome: 'Treinador Domador Phil',
+                        pokemons: [
+                            {nivel:"34",nome:'Sandslash',tipo:'Terrestre',fraqueza:'Água, Grama e Gelo',num:'028',evo:'1'},
+                            {nivel:"34",nome:'Arbok',tipo:'Venenoso',fraqueza:'Psíquico e Terrestre',num:'024',evo:'1'},
+                        ]
+                    },
+                    {
+                        nome: 'Treinador Malabarista Shawn',
+                        pokemons: [
+                            {nivel:"34",nome:'Drowzee',tipo:'Psíquico',fraqueza:'Fantasma, Noturno e Inseto',num:'096',evo:'0'},
+                            {nivel:"34",nome:'Hypno',tipo:'Psíquico',fraqueza:'Fantasma, Noturno e Inseto',num:'097',evo:'1'},
+                        ]
+                    }
+                ];
 
-                imagens = imagens + '<img width=150 src=https://assets.pokemon.com/assets/cms2/img/pokedex/full/'+pkmn.num+'.png>';
-                pokemons = pokemons + '<br><strong>'+pkmn.nome+'</strong><br>Nível '+nivelPkmn+' / '+pkmn.tipo+' / Ataque '+poderPkmn.atk+'d6 / PVs '+stress(poderPkmn.pv,poderPkmn.pv)+'<br><i>Fraquezas:</i> '+pkmn.fraqueza+'<br><i>Habilidade:</i> '+habil.nome+' ('+habil.tipo+') '+'- '+habil.desc+pokemonConditions()+'<br>';
+                function montarPokemonGinasio(pkmn) {
+                    var nivelPkmn = pkmn.nivel;
+                    var poderPkmn = calculaPoder(pkmn,nivelPkmn);
+                    var nivel = nivelHabilidade(pkmn.nome,Number(nivelPkmn));
+                    var habil = buscaHabilidade(pkmn.nome,Number(nivel));
 
-                $('.boxPokemon').prepend(
+                    imagens = imagens + '<img width=150 src=https://assets.pokemon.com/assets/cms2/img/pokedex/full/'+pkmn.num+'.png>';
+
+                    pokemons = pokemons + '<br><strong>'+pkmn.nome+'</strong><br>Nível '+nivelPkmn+' / '+pkmn.tipo+' / Ataque '+poderPkmn.atk+'d6 / PVs '+stress(poderPkmn.pv,poderPkmn.pv)+'<br><i>Fraquezas:</i> '+pkmn.fraqueza+'<br><i>Habilidade:</i> '+habil.nome+' ('+habil.tipo+') '+'- '+habil.desc+pokemonConditions()+'<br>';
+                }
+
+                // Monta os Pokémon e os dados do Líder Koga.
+                for (var i = 0; i < lider.pokemons.length; i++) {
+                    montarPokemonGinasio(lider.pokemons[i]);
+                }
+
+                var htmlLider = '<div class="boxNPC">'+
                     '<center><img style="vertical-align: bottom;" width=60 src='+lider.imginsignia+'> <img height=284 src='+lider.imglider+'></center>'+
                     '<br><strong>Líder: </strong>'+lider.lider+
                     '<br><strong>Insígnia: </strong>'+lider.insignia+
                     '<center>'+imagens+'</center>'+pokemons+
-                '</div><br>');
+                    '</div><br>';
 
                 imagens = '';
                 pokemons = '';
 
-                desafiante = {
-                    pokemons: [
-                    ]
-                };
+                // Monta os treinadores do ginásio.
+                var htmlTreinadores = '';
+                for (var i = 0; i < treinadores.length; i++) {
+                    for (var j = 0; j < treinadores[i].pokemons.length; j++) {
+                        montarPokemonGinasio(treinadores[i].pokemons[j]);
+                    }
 
-                nomeDesafiante = '';
-                pkmn = desafiante.pokemons[0];
-                nivelPkmn = desafiante.pokemons[0].nivel;
-                poderPkmn = calculaPoder(pkmn,nivelPkmn);
-                nivel = nivelHabilidade(pkmn.nome,Number(nivelPkmn));
-                habil = buscaHabilidade(pkmn.nome,Number(nivel));
+                    htmlTreinadores = htmlTreinadores +
+                        '<div class="boxNPC"><strong>'+treinadores[i].nome+':</strong><br><center>'+imagens+'</center>'+pokemons+'</div><br>';
 
-                imagens = imagens + '<img width=150 src=https://assets.pokemon.com/assets/cms2/img/pokedex/full/'+pkmn.num+'.png>';
-                pokemons = pokemons + '<br><strong>'+pkmn.nome+'</strong><br>Nível '+nivelPkmn+' / '+pkmn.tipo+' / Ataque '+poderPkmn.atk+'d6 / PVs '+stress(poderPkmn.pv,poderPkmn.pv)+'<br><i>Fraquezas:</i> '+pkmn.fraqueza+'<br><i>Habilidade:</i> '+habil.nome+' ('+habil.tipo+') '+'- '+habil.desc+pokemonConditions()+'<br>';
-
-                $('.boxPokemon').prepend('<div class="boxNPC"><strong>'+nomeDesafiante+':</strong><br><center>'+imagens+'</center>'+pokemons+'</div><br>');
+                    imagens = '';
+                    pokemons = '';
+                }
 
                 $('.boxPokemon').prepend(
-                '<div class="boxNPC">'+
-                  '<h5 style="background-color: #ccc; border-radius: 5px; padding: 5px;"> <i class="fa fa-star"></i> Derrote todos os treinadores antes da Líder</h5>'+
-                '</div>');
+                    '<div class="boxNPC">'+
+                      '<h5 style="background-color: #ccc; border-radius: 5px; padding: 5px;"> <i class="fa fa-star"></i> Derrote todos os treinadores antes da Líder</h5>'+
+                    '</div>'+htmlTreinadores+htmlLider
+                );
 
                 break;
             case "Dojo":
