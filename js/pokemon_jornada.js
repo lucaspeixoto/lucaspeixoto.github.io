@@ -907,7 +907,7 @@ $( document ).ready(function() {
                 habilidade[10] = {nome:'Rosnar',tipo:'Normal',desc:'Reduz o ataque do oponente em 1d6 até o fim do combate'};
                 habilidade[20] = {nome:'Raio Aurora',tipo:'Gelo',desc:'Ataque com +3d6. Se causar 3+ de dano reduz o ataque do oponente em 1d6 até o fim do combate'};
                 habilidade[35] = {nome:'Dormir',tipo:'Psíquico',desc:'Você adormece, recupera todos os PVs e se livra de todas as outras condições. No segundo turno após o uso desta habilidade você acorda no início do turno'};
-                habilidade[44] = {nome:'Derrubar',tipo:'Normal',desc:'Ataque com +4d6. Para cada 3 de dano inflingido, Seel perde 1 PV'};
+                habilidade[45] = {nome:'Derrubar',tipo:'Normal',desc:'Ataque com +4d6. Para cada 3 de dano inflingido, Seel perde 1 PV'};
                 habilidade[55] = {nome:'Raio de Gelo',tipo:'Gelo',desc:'Ataque com +4d6. Se causar 3+ de dano congela o oponente'};
                 return habilidade[nivel];
                 break;
@@ -4164,7 +4164,7 @@ $( document ).ready(function() {
             case "Viridian":
 
                 lider = {
-                    imglider: "https://cdn2.bulbagarden.net/upload/1/1c/Lets_Go_Pikachu_Eevee_Giovanni.png",
+                    imglider: "https://archives.bulbagarden.net/media/upload/a/a7/Lets_Go_Pikachu_Eevee_Giovanni.png",
                     imginsignia: "https://archives.bulbagarden.net/media/upload/7/78/Earth_Badge.png",
                     lider: "Giovanni",
                     insignia: "Insígnia da Terra",
@@ -4398,7 +4398,7 @@ $( document ).ready(function() {
                         montarPokemonGinasio(treinadores[i].pokemons[j]);
                     }
 
-                    $('#resultadoGinasio').prepend(
+                    $('.boxPokemon').prepend(
                         '<div class="boxNPC">'+
                             '<h4>'+treinadores[i].nome+'</h4>'+
                             '<div>'+imagens+'</div>'+
@@ -4407,7 +4407,7 @@ $( document ).ready(function() {
                     );
                 }
 
-                $('#resultadoGinasio').prepend(
+                $('.boxPokemon').prepend(
                     '<div class="boxNPC">'+
                         '<h5 style="background-color: #ccc; border-radius: 5px; padding: 5px;">'+
                             '<i class="fa fa-star"></i> Derrote o Rival para se tornar o Campeão da Liga Pokémon'+
