@@ -3725,105 +3725,205 @@ $( document ).ready(function() {
                 lider = {
                     imglider: "",
                     imginsignia: "",
-                    lider: "",
-                    insignia: "",
+                    lider: "Koichi",
+                    insignia: "Mestre do Dojo",
                     pokemons: [
+                        {nivel:"37",nome:'Hitmonlee',tipo:'Lutador',fraqueza:'Voador, Psíquico e Fada',num:'106',evo:'0'},
+                        {nivel:"37",nome:'Hitmonchan',tipo:'Lutador',fraqueza:'Voador, Psíquico e Fada',num:'107',evo:'0'}
                     ]
                 };
 
-                pkmn = lider.pokemons[0];
-                nivelPkmn = lider.pokemons[0].nivel;
-                poderPkmn = calculaPoder(pkmn,nivelPkmn);
-                nivel = nivelHabilidade(pkmn.nome,Number(nivelPkmn));
-                habil = buscaHabilidade(pkmn.nome,Number(nivel));
+                treinadores = [
+                    {
+                        nome: "Faixa Preta Hideki",
+                        pokemons: [
+                            {nivel:"32",nome:'Machop',tipo:'Lutador',fraqueza:'Voador, Psíquico e Fada',num:'066',evo:'0'},
+                            {nivel:"32",nome:'Machoke',tipo:'Lutador',fraqueza:'Voador, Psíquico e Fada',num:'067',evo:'0'}
+                        ]
+                    },
+                    {
+                        nome: "Faixa Preta Hitoshi",
+                        pokemons: [
+                            {nivel:"31",nome:'Machop',tipo:'Lutador',fraqueza:'Voador, Psíquico e Fada',num:'066',evo:'0'},
+                            {nivel:"31",nome:'Mankey',tipo:'Lutador',fraqueza:'Voador, Psíquico e Fada',num:'056',evo:'0'},
+                            {nivel:"31",nome:'Primeape',tipo:'Lutador',fraqueza:'Voador, Psíquico e Fada',num:'057',evo:'0'}
+                        ]
+                    },
+                    {
+                        nome: "Faixa Preta Mike",
+                        pokemons: [
+                            {nivel:"31",nome:'Mankey',tipo:'Lutador',fraqueza:'Voador, Psíquico e Fada',num:'056',evo:'0'},
+                            {nivel:"31",nome:'Mankey',tipo:'Lutador',fraqueza:'Voador, Psíquico e Fada',num:'056',evo:'0'},
+                            {nivel:"31",nome:'Primeape',tipo:'Lutador',fraqueza:'Voador, Psíquico e Fada',num:'057',evo:'0'}
+                        ]
+                    },
+                    {
+                        nome: "Faixa Preta Aaron",
+                        pokemons: [
+                            {nivel:"31",nome:'Primeape',tipo:'Lutador',fraqueza:'Voador, Psíquico e Fada',num:'057',evo:'0'}
+                        ]
+                    }
+                ];
 
-                imagens = imagens + '<img width=150 src=https://assets.pokemon.com/assets/cms2/img/pokedex/full/'+pkmn.num+'.png>';
-                pokemons = pokemons + '<br><strong>'+pkmn.nome+'</strong><br>Nível '+nivelPkmn+' / '+pkmn.tipo+' / Ataque '+poderPkmn.atk+'d6 / PVs '+stress(poderPkmn.pv,poderPkmn.pv)+'<br><i>Fraquezas:</i> '+pkmn.fraqueza+'<br><i>Habilidade:</i> '+habil.nome+' ('+habil.tipo+') '+'- '+habil.desc+pokemonConditions()+'<br>';
+                function montarPokemonGinasio(pkmn) {
+                    var nivelPkmn = pkmn.nivel;
+                    var poderPkmn = calculaPoder(pkmn,nivelPkmn);
+                    var nivel = nivelHabilidade(pkmn.nome,Number(nivelPkmn));
+                    var habil = buscaHabilidade(pkmn.nome,Number(nivel));
 
-                $('.boxPokemon').prepend(
-                    '<center><img style="vertical-align: bottom;" width=60 src='+lider.imginsignia+'> <img height=284 src='+lider.imglider+'></center>'+
-                    '<br><strong>Líder: </strong>'+lider.lider+
-                    '<br><strong>Insígnia: </strong>'+lider.insignia+
-                    '<center>'+imagens+'</center>'+pokemons+
-                '</div><br>');
+                    imagens = imagens + '<img width=150 src=https://assets.pokemon.com/assets/cms2/img/pokedex/full/'+pkmn.num+'.png>';
+                    pokemons = pokemons + '<br><strong>'+pkmn.nome+'</strong><br>Nível '+nivelPkmn+' / '+pkmn.tipo+' / Ataque '+poderPkmn.atk+'d6 / PVs '+stress(poderPkmn.pv,poderPkmn.pv)+'<br><i>Fraquezas:</i> '+pkmn.fraqueza+'<br><i>Habilidade:</i> '+habil.nome+' ('+habil.tipo+') '+'- '+habil.desc+pokemonConditions()+'<br>';
+                }
+
+                // Exibe os treinadores do Dojo.
+                for (var i = 0; i < treinadores.length; i++) {
+                    imagens = '';
+                    pokemons = '';
+
+                    for (var j = 0; j < treinadores[i].pokemons.length; j++) {
+                        montarPokemonGinasio(treinadores[i].pokemons[j]);
+                    }
+
+                    $('.boxPokemon').prepend(
+                        '<div class="boxNPC"><strong>'+treinadores[i].nome+':</strong><br><center>'+imagens+'</center>'+pokemons+'</div><br>'
+                    );
+                }
 
                 imagens = '';
                 pokemons = '';
 
-                desafiante = {
-                    pokemons: [
-                    ]
-                };
-
-                nomeDesafiante = '';
-                pkmn = desafiante.pokemons[0];
-                nivelPkmn = desafiante.pokemons[0].nivel;
-                poderPkmn = calculaPoder(pkmn,nivelPkmn);
-                nivel = nivelHabilidade(pkmn.nome,Number(nivelPkmn));
-                habil = buscaHabilidade(pkmn.nome,Number(nivel));
-
-                imagens = imagens + '<img width=150 src=https://assets.pokemon.com/assets/cms2/img/pokedex/full/'+pkmn.num+'.png>';
-                pokemons = pokemons + '<br><strong>'+pkmn.nome+'</strong><br>Nível '+nivelPkmn+' / '+pkmn.tipo+' / Ataque '+poderPkmn.atk+'d6 / PVs '+stress(poderPkmn.pv,poderPkmn.pv)+'<br><i>Fraquezas:</i> '+pkmn.fraqueza+'<br><i>Habilidade:</i> '+habil.nome+' ('+habil.tipo+') '+'- '+habil.desc+pokemonConditions()+'<br>';
-
-                $('.boxPokemon').prepend('<div class="boxNPC"><strong>'+nomeDesafiante+':</strong><br><center>'+imagens+'</center>'+pokemons+'</div><br>');
+                // Exibe os Pokémon do líder do Dojo.
+                for (var i = 0; i < lider.pokemons.length; i++) {
+                    montarPokemonGinasio(lider.pokemons[i]);
+                }
 
                 $('.boxPokemon').prepend(
-                '<div class="boxNPC">'+
-                  '<h5 style="background-color: #ccc; border-radius: 5px; padding: 5px;"> <i class="fa fa-star"></i> Derrote todos os treinadores antes da Líder</h5>'+
-                '</div>');
+                    '<div class="boxNPC">'+
+                    '<center><img height=284 src='+lider.imglider+'></center>'+
+                    '<br><strong>Mestre do Dojo: </strong>'+lider.lider+
+                    '<br><strong>Insígnia: </strong>'+lider.insignia+
+                    '<center>'+imagens+'</center>'+pokemons+
+                    '</div><br>'
+                );
+
+                imagens = '';
+                pokemons = '';
+
+                $('.boxPokemon').prepend(
+                    '<div class="boxNPC">'+
+                    '<h5 style="background-color: #ccc; border-radius: 5px; padding: 5px;"> <i class="fa fa-star"></i> Derrote todos os treinadores antes do Mestre do Dojo</h5>'+
+                    '</div>'
+                );
 
                 break;
             case "Silph":
 
                 lider = {
-                    imglider: "",
+                    imglider: "https://archives.bulbagarden.net/media/upload/a/a7/Lets_Go_Pikachu_Eevee_Giovanni.png",
                     imginsignia: "",
-                    lider: "",
-                    insignia: "",
+                    lider: "Giovanni",
+                    insignia: "Chefe da Equipe Rocket",
                     pokemons: [
+                        {nivel:"37",nome:'Nidorino',tipo:'Veneno',fraqueza:'Terrestre e Psíquico',num:'033',evo:'0'},
+                        {nivel:"37",nome:'Rhyhorn',tipo:'Terrestre Pedra',fraqueza:'Água, Grama, Lutador, Terrestre, Metálico e Gelo',num:'111',evo:'0'},
+                        {nivel:"35",nome:'Kangaskhan',tipo:'Normal',fraqueza:'Lutador',num:'115',evo:'0'},
+                        {nivel:"41",nome:'Nidoqueen',tipo:'Veneno Terrestre',fraqueza:'Água, Gelo, Terrestre e Psíquico',num:'031',evo:'0'}
                     ]
                 };
 
-                pkmn = lider.pokemons[0];
-                nivelPkmn = lider.pokemons[0].nivel;
-                poderPkmn = calculaPoder(pkmn,nivelPkmn);
-                nivel = nivelHabilidade(pkmn.nome,Number(nivelPkmn));
-                habil = buscaHabilidade(pkmn.nome,Number(nivel));
+                treinadores = [
+                    {
+                        nome: "Recruta Rocket",
+                        pokemons: [
+                            {nivel:"28",nome:'Ekans',tipo:'Veneno',fraqueza:'Terrestre e Psíquico',num:'023',evo:'0'},
+                            {nivel:"28",nome:'Zubat',tipo:'Veneno Voador',fraqueza:'Elétrico, Gelo, Psíquico e Pedra',num:'041',evo:'0'},
+                            {nivel:"29",nome:'Cubone',tipo:'Terrestre',fraqueza:'Água, Grama e Gelo',num:'104',evo:'0'}
+                        ]
+                    },
+                    {
+                        nome: "Cientista Jerry",
+                        pokemons: [
+                            {nivel:"28",nome:'Magnemite',tipo:'Elétrico Metálico',fraqueza:'Fogo, Lutador e Terrestre',num:'081',evo:'0'},
+                            {nivel:"28",nome:'Voltorb',tipo:'Elétrico',fraqueza:'Terrestre',num:'100',evo:'0'},
+                            {nivel:"28",nome:'Magneton',tipo:'Elétrico Metálico',fraqueza:'Fogo, Lutador e Terrestre',num:'082',evo:'0'}
+                        ]
+                    },
+                    {
+                        nome: "Recruta Rocket",
+                        pokemons: [
+                            {nivel:"28",nome:'Raticate',tipo:'Normal',fraqueza:'Lutador',num:'020',evo:'0'},
+                            {nivel:"28",nome:'Hypno',tipo:'Psíquico',fraqueza:'Inseto, Fantasma e Sombrio',num:'097',evo:'0'},
+                            {nivel:"28",nome:'Golbat',tipo:'Veneno Voador',fraqueza:'Elétrico, Gelo, Psíquico e Pedra',num:'042',evo:'0'},
+                            {nivel:"29",nome:'Arbok',tipo:'Veneno',fraqueza:'Terrestre e Psíquico',num:'024',evo:'0'}
+                        ]
+                    },
+                    {
+                        nome: "Malabarista Dalton",
+                        pokemons: [
+                            {nivel:"29",nome:'Kadabra',tipo:'Psíquico',fraqueza:'Inseto, Fantasma e Sombrio',num:'064',evo:'0'},
+                            {nivel:"29",nome:'Mr. Mime',tipo:'Psíquico Fada',fraqueza:'Fantasma, Veneno e Metálico',num:'122',evo:'0'}
+                        ]
+                    },
+                    {
+                        nome: "Cientista Parker",
+                        pokemons: [
+                            {nivel:"32",nome:'Grimer',tipo:'Veneno',fraqueza:'Terrestre e Psíquico',num:'088',evo:'0'},
+                            {nivel:"32",nome:'Muk',tipo:'Veneno',fraqueza:'Terrestre e Psíquico',num:'089',evo:'0'},
+                            {nivel:"32",nome:'Koffing',tipo:'Veneno',fraqueza:'Terrestre e Psíquico',num:'109',evo:'0'},
+                            {nivel:"32",nome:'Weezing',tipo:'Veneno',fraqueza:'Terrestre e Psíquico',num:'110',evo:'0'}
+                        ]
+                    }
+                ];
 
-                imagens = imagens + '<img width=150 src=https://assets.pokemon.com/assets/cms2/img/pokedex/full/'+pkmn.num+'.png>';
-                pokemons = pokemons + '<br><strong>'+pkmn.nome+'</strong><br>Nível '+nivelPkmn+' / '+pkmn.tipo+' / Ataque '+poderPkmn.atk+'d6 / PVs '+stress(poderPkmn.pv,poderPkmn.pv)+'<br><i>Fraquezas:</i> '+pkmn.fraqueza+'<br><i>Habilidade:</i> '+habil.nome+' ('+habil.tipo+') '+'- '+habil.desc+pokemonConditions()+'<br>';
+                function montarPokemonGinasio(pkmn) {
+                    var nivelPkmn = pkmn.nivel;
+                    var poderPkmn = calculaPoder(pkmn,nivelPkmn);
+                    var nivel = nivelHabilidade(pkmn.nome,Number(nivelPkmn));
+                    var habil = buscaHabilidade(pkmn.nome,Number(nivel));
 
-                $('.boxPokemon').prepend(
-                    '<center><img style="vertical-align: bottom;" width=60 src='+lider.imginsignia+'> <img height=284 src='+lider.imglider+'></center>'+
-                    '<br><strong>Líder: </strong>'+lider.lider+
-                    '<br><strong>Insígnia: </strong>'+lider.insignia+
-                    '<center>'+imagens+'</center>'+pokemons+
-                '</div><br>');
+                    imagens = imagens + '<img width=150 src=https://assets.pokemon.com/assets/cms2/img/pokedex/full/'+pkmn.num+'.png>';
+                    pokemons = pokemons + '<br><strong>'+pkmn.nome+'</strong><br>Nível '+nivelPkmn+' / '+pkmn.tipo+' / Ataque '+poderPkmn.atk+'d6 / PVs '+stress(poderPkmn.pv,poderPkmn.pv)+'<br><i>Fraquezas:</i> '+pkmn.fraqueza+'<br><i>Habilidade:</i> '+habil.nome+' ('+habil.tipo+') '+'- '+habil.desc+pokemonConditions()+'<br>';
+                }
+
+                // Exibe os treinadores da Equipe Rocket.
+                for (var i = 0; i < treinadores.length; i++) {
+                    imagens = '';
+                    pokemons = '';
+
+                    for (var j = 0; j < treinadores[i].pokemons.length; j++) {
+                        montarPokemonGinasio(treinadores[i].pokemons[j]);
+                    }
+
+                    $('.boxPokemon').prepend(
+                        '<div class="boxNPC"><strong>'+treinadores[i].nome+':</strong><br><center>'+imagens+'</center>'+pokemons+'</div><br>'
+                    );
+                }
 
                 imagens = '';
                 pokemons = '';
 
-                desafiante = {
-                    pokemons: [
-                    ]
-                };
-
-                nomeDesafiante = '';
-                pkmn = desafiante.pokemons[0];
-                nivelPkmn = desafiante.pokemons[0].nivel;
-                poderPkmn = calculaPoder(pkmn,nivelPkmn);
-                nivel = nivelHabilidade(pkmn.nome,Number(nivelPkmn));
-                habil = buscaHabilidade(pkmn.nome,Number(nivel));
-
-                imagens = imagens + '<img width=150 src=https://assets.pokemon.com/assets/cms2/img/pokedex/full/'+pkmn.num+'.png>';
-                pokemons = pokemons + '<br><strong>'+pkmn.nome+'</strong><br>Nível '+nivelPkmn+' / '+pkmn.tipo+' / Ataque '+poderPkmn.atk+'d6 / PVs '+stress(poderPkmn.pv,poderPkmn.pv)+'<br><i>Fraquezas:</i> '+pkmn.fraqueza+'<br><i>Habilidade:</i> '+habil.nome+' ('+habil.tipo+') '+'- '+habil.desc+pokemonConditions()+'<br>';
-
-                $('.boxPokemon').prepend('<div class="boxNPC"><strong>'+nomeDesafiante+':</strong><br><center>'+imagens+'</center>'+pokemons+'</div><br>');
+                // Exibe os Pokémon de Giovanni.
+                for (var i = 0; i < lider.pokemons.length; i++) {
+                    montarPokemonGinasio(lider.pokemons[i]);
+                }
 
                 $('.boxPokemon').prepend(
-                '<div class="boxNPC">'+
-                  '<h5 style="background-color: #ccc; border-radius: 5px; padding: 5px;"> <i class="fa fa-star"></i> Derrote todos os treinadores antes da Líder</h5>'+
-                '</div>');
+                    '<div class="boxNPC">'+
+                    '<center><img height=284 src='+lider.imglider+'></center>'+
+                    '<br><strong>Chefe da Equipe Rocket: </strong>'+lider.lider+
+                    '<br><strong>'+lider.insignia+'</strong>'+
+                    '<center>'+imagens+'</center>'+pokemons+
+                    '</div><br>'
+                );
+
+                imagens = '';
+                pokemons = '';
+
+                $('.boxPokemon').prepend(
+                    '<div class="boxNPC">'+
+                    '<h5 style="background-color: #ccc; border-radius: 5px; padding: 5px;"> <i class="fa fa-star"></i> Derrote todos os capangas da Equipe Rocket antes de enfrentar Giovanni</h5>'+
+                    '</div>'
+                );
 
                 break;
             case "Saffron":
@@ -3944,107 +4044,249 @@ $( document ).ready(function() {
             case "Cinnabar":
 
                 lider = {
-                    imglider: "",
-                    imginsignia: "",
-                    lider: "",
-                    insignia: "",
+                    imglider: "https://archives.bulbagarden.net/media/upload/c/c8/Lets_Go_Pikachu_Eevee_Blaine.png",
+                    imginsignia: "https://archives.bulbagarden.net/media/upload/1/12/Volcano_Badge.png",
+                    lider: "Blaine",
+                    insignia: "Insígnia do Vulcão",
                     pokemons: [
+                        {nivel:"42",nome:'Growlithe',tipo:'Fogo',fraqueza:'Água, Terrestre e Pedra',num:'058',evo:'0'},
+                        {nivel:"40",nome:'Ponyta',tipo:'Fogo',fraqueza:'Água, Terrestre e Pedra',num:'077',evo:'0'},
+                        {nivel:"42",nome:'Rapidash',tipo:'Fogo',fraqueza:'Água, Terrestre e Pedra',num:'078',evo:'0'},
+                        {nivel:"47",nome:'Arcanine',tipo:'Fogo',fraqueza:'Água, Terrestre e Pedra',num:'059',evo:'0'}
                     ]
                 };
 
-                pkmn = lider.pokemons[0];
-                nivelPkmn = lider.pokemons[0].nivel;
-                poderPkmn = calculaPoder(pkmn,nivelPkmn);
-                nivel = nivelHabilidade(pkmn.nome,Number(nivelPkmn));
-                habil = buscaHabilidade(pkmn.nome,Number(nivel));
+                treinadores = [
+                    {
+                        nome: "Ladrão Quinn",
+                        pokemons: [
+                            {nivel:"36",nome:'Growlithe',tipo:'Fogo',fraqueza:'Água, Terrestre e Pedra',num:'058',evo:'0'},
+                            {nivel:"36",nome:'Vulpix',tipo:'Fogo',fraqueza:'Água, Terrestre e Pedra',num:'037',evo:'0'},
+                            {nivel:"36",nome:'Ninetales',tipo:'Fogo',fraqueza:'Água, Terrestre e Pedra',num:'038',evo:'0'}
+                        ]
+                    },
+                    {
+                        nome: "Super Nerd Erik",
+                        pokemons: [
+                            {nivel:"36",nome:'Vulpix',tipo:'Fogo',fraqueza:'Água, Terrestre e Pedra',num:'037',evo:'0'},
+                            {nivel:"36",nome:'Vulpix',tipo:'Fogo',fraqueza:'Água, Terrestre e Pedra',num:'037',evo:'0'},
+                            {nivel:"36",nome:'Ninetales',tipo:'Fogo',fraqueza:'Água, Terrestre e Pedra',num:'038',evo:'0'}
+                        ]
+                    },
+                    {
+                        nome: "Super Nerd Avery",
+                        pokemons: [
+                            {nivel:"34",nome:'Ponyta',tipo:'Fogo',fraqueza:'Água, Terrestre e Pedra',num:'077',evo:'0'},
+                            {nivel:"34",nome:'Charmander',tipo:'Fogo',fraqueza:'Água, Terrestre e Pedra',num:'004',evo:'0'},
+                            {nivel:"34",nome:'Vulpix',tipo:'Fogo',fraqueza:'Água, Terrestre e Pedra',num:'037',evo:'0'},
+                            {nivel:"34",nome:'Growlithe',tipo:'Fogo',fraqueza:'Água, Terrestre e Pedra',num:'058',evo:'0'}
+                        ]
+                    },
+                    {
+                        nome: "Ladrão Ramon",
+                        pokemons: [
+                            {nivel:"41",nome:'Ponyta',tipo:'Fogo',fraqueza:'Água, Terrestre e Pedra',num:'077',evo:'0'}
+                        ]
+                    },
+                    {
+                        nome: "Super Nerd Derek",
+                        pokemons: [
+                            {nivel:"41",nome:'Rapidash',tipo:'Fogo',fraqueza:'Água, Terrestre e Pedra',num:'078',evo:'0'}
+                        ]
+                    },
+                    {
+                        nome: "Ladrão Dusty",
+                        pokemons: [
+                            {nivel:"37",nome:'Vulpix',tipo:'Fogo',fraqueza:'Água, Terrestre e Pedra',num:'037',evo:'0'},
+                            {nivel:"37",nome:'Growlithe',tipo:'Fogo',fraqueza:'Água, Terrestre e Pedra',num:'058',evo:'0'}
+                        ]
+                    },
+                    {
+                        nome: "Super Nerd Zac",
+                        pokemons: [
+                            {nivel:"37",nome:'Growlithe',tipo:'Fogo',fraqueza:'Água, Terrestre e Pedra',num:'058',evo:'0'},
+                            {nivel:"37",nome:'Vulpix',tipo:'Fogo',fraqueza:'Água, Terrestre e Pedra',num:'037',evo:'0'}
+                        ]
+                    }
+                ];
 
-                imagens = imagens + '<img width=150 src=https://assets.pokemon.com/assets/cms2/img/pokedex/full/'+pkmn.num+'.png>';
-                pokemons = pokemons + '<br><strong>'+pkmn.nome+'</strong><br>Nível '+nivelPkmn+' / '+pkmn.tipo+' / Ataque '+poderPkmn.atk+'d6 / PVs '+stress(poderPkmn.pv,poderPkmn.pv)+'<br><i>Fraquezas:</i> '+pkmn.fraqueza+'<br><i>Habilidade:</i> '+habil.nome+' ('+habil.tipo+') '+'- '+habil.desc+pokemonConditions()+'<br>';
+                function montarPokemonGinasio(pkmn) {
+                    var nivelPkmn = pkmn.nivel;
+                    var poderPkmn = calculaPoder(pkmn,nivelPkmn);
+                    var nivel = nivelHabilidade(pkmn.nome,Number(nivelPkmn));
+                    var habil = buscaHabilidade(pkmn.nome,Number(nivel));
 
-                $('.boxPokemon').prepend(
-                    '<center><img style="vertical-align: bottom;" width=60 src='+lider.imginsignia+'> <img height=284 src='+lider.imglider+'></center>'+
-                    '<br><strong>Líder: </strong>'+lider.lider+
-                    '<br><strong>Insígnia: </strong>'+lider.insignia+
-                    '<center>'+imagens+'</center>'+pokemons+
-                '</div><br>');
+                    imagens = imagens + '<img width=150 src=https://assets.pokemon.com/assets/cms2/img/pokedex/full/'+pkmn.num+'.png>';
+                    pokemons = pokemons + '<br><strong>'+pkmn.nome+'</strong><br>Nível '+nivelPkmn+' / '+pkmn.tipo+' / Ataque '+poderPkmn.atk+'d6 / PVs '+stress(poderPkmn.pv,poderPkmn.pv)+'<br><i>Fraquezas:</i> '+pkmn.fraqueza+'<br><i>Habilidade:</i> '+habil.nome+' ('+habil.tipo+') '+'- '+habil.desc+pokemonConditions()+'<br>';
+                }
+
+                // Exibe os treinadores do Ginásio de Cinnabar.
+                for (var i = 0; i < treinadores.length; i++) {
+                    imagens = '';
+                    pokemons = '';
+
+                    for (var j = 0; j < treinadores[i].pokemons.length; j++) {
+                        montarPokemonGinasio(treinadores[i].pokemons[j]);
+                    }
+
+                    $('.boxPokemon').prepend(
+                        '<div class="boxNPC"><strong>'+treinadores[i].nome+':</strong><br><center>'+imagens+'</center>'+pokemons+'</div><br>'
+                    );
+                }
 
                 imagens = '';
                 pokemons = '';
 
-                desafiante = {
-                    pokemons: [
-                    ]
-                };
-
-                nomeDesafiante = '';
-                pkmn = desafiante.pokemons[0];
-                nivelPkmn = desafiante.pokemons[0].nivel;
-                poderPkmn = calculaPoder(pkmn,nivelPkmn);
-                nivel = nivelHabilidade(pkmn.nome,Number(nivelPkmn));
-                habil = buscaHabilidade(pkmn.nome,Number(nivel));
-
-                imagens = imagens + '<img width=150 src=https://assets.pokemon.com/assets/cms2/img/pokedex/full/'+pkmn.num+'.png>';
-                pokemons = pokemons + '<br><strong>'+pkmn.nome+'</strong><br>Nível '+nivelPkmn+' / '+pkmn.tipo+' / Ataque '+poderPkmn.atk+'d6 / PVs '+stress(poderPkmn.pv,poderPkmn.pv)+'<br><i>Fraquezas:</i> '+pkmn.fraqueza+'<br><i>Habilidade:</i> '+habil.nome+' ('+habil.tipo+') '+'- '+habil.desc+pokemonConditions()+'<br>';
-
-                $('.boxPokemon').prepend('<div class="boxNPC"><strong>'+nomeDesafiante+':</strong><br><center>'+imagens+'</center>'+pokemons+'</div><br>');
+                // Exibe os Pokémon de Blaine.
+                for (var i = 0; i < lider.pokemons.length; i++) {
+                    montarPokemonGinasio(lider.pokemons[i]);
+                }
 
                 $('.boxPokemon').prepend(
-                '<div class="boxNPC">'+
-                  '<h5 style="background-color: #ccc; border-radius: 5px; padding: 5px;"> <i class="fa fa-star"></i> Derrote todos os treinadores antes da Líder</h5>'+
-                '</div>');
+                    '<div class="boxNPC">'+
+                    '<center><img style="vertical-align: bottom;" width=60 src='+lider.imginsignia+'> <img height=284 src='+lider.imglider+'></center>'+
+                    '<br><strong>Líder: </strong>'+lider.lider+
+                    '<br><strong>Insígnia: </strong>'+lider.insignia+
+                    '<center>'+imagens+'</center>'+pokemons+
+                    '</div><br>'
+                );
+
+                imagens = '';
+                pokemons = '';
+
+                $('.boxPokemon').prepend(
+                    '<div class="boxNPC">'+
+                    '<h5 style="background-color: #ccc; border-radius: 5px; padding: 5px;"> <i class="fa fa-star"></i> Derrote todos os treinadores antes de desafiar Blaine</h5>'+
+                    '</div>'
+                );
 
                 break;
             case "Viridian":
 
                 lider = {
-                    imglider: "",
+                    imglider: "https://cdn2.bulbagarden.net/upload/1/1c/Lets_Go_Pikachu_Eevee_Giovanni.png",
                     imginsignia: "",
-                    lider: "",
-                    insignia: "",
+                    lider: "Giovanni",
+                    insignia: "Insígnia da Terra",
                     pokemons: [
+                        {num: "111", nome: "Rhyhorn", nivel: 45, tipo: "Terrestre / Pedra", fraqueza: "Água, Grama, Lutador, Terrestre, Metálico e Gelo"},
+                        {num: "051", nome: "Dugtrio", nivel: 42, tipo: "Terrestre", fraqueza: "Água, Grama e Gelo"},
+                        {num: "031", nome: "Nidoqueen", nivel: 44, tipo: "Veneno / Terrestre", fraqueza: "Água, Gelo, Terrestre e Psíquico"},
+                        {num: "034", nome: "Nidoking", nivel: 45, tipo: "Veneno / Terrestre", fraqueza: "Água, Gelo, Terrestre e Psíquico"},
+                        {num: "111", nome: "Rhyhorn", nivel: 50, tipo: "Terrestre / Pedra", fraqueza: "Água, Grama, Lutador, Terrestre, Metálico e Gelo"}
                     ]
                 };
 
-                pkmn = lider.pokemons[0];
-                nivelPkmn = lider.pokemons[0].nivel;
-                poderPkmn = calculaPoder(pkmn,nivelPkmn);
-                nivel = nivelHabilidade(pkmn.nome,Number(nivelPkmn));
-                habil = buscaHabilidade(pkmn.nome,Number(nivel));
+                treinadores = [
+                    {
+                        nome: "Treinador Domador Cole",
+                        pokemons: [
+                            {num: "024", nome: "Arbok", nivel: 39, tipo: "Veneno", fraqueza: "Terrestre e Psíquico"},
+                            {num: "128", nome: "Tauros", nivel: 39, tipo: "Normal", fraqueza: "Lutador"}
+                        ]
+                    },
+                    {
+                        nome: "Treinador Faixa Preta Kiyo",
+                        pokemons: [
+                            {num: "067", nome: "Machoke", nivel: 43, tipo: "Lutador", fraqueza: "Voador, Psíquico e Fada"}
+                        ]
+                    },
+                    {
+                        nome: "Treinador Gente Boa Samuel",
+                        pokemons: [
+                            {num: "028", nome: "Sandslash", nivel: 37, tipo: "Terrestre", fraqueza: "Água, Grama e Gelo"},
+                            {num: "028", nome: "Sandslash", nivel: 37, tipo: "Terrestre", fraqueza: "Água, Grama e Gelo"},
+                            {num: "111", nome: "Rhyhorn", nivel: 38, tipo: "Terrestre / Pedra", fraqueza: "Água, Grama, Lutador, Terrestre, Metálico e Gelo"},
+                            {num: "033", nome: "Nidorino", nivel: 39, tipo: "Veneno", fraqueza: "Terrestre e Psíquico"},
+                            {num: "034", nome: "Nidoking", nivel: 39, tipo: "Veneno / Terrestre", fraqueza: "Água, Gelo, Terrestre e Psíquico"}
+                        ]
+                    },
+                    {
+                        nome: "Treinador Gente Boa Yuji",
+                        pokemons: [
+                            {num: "028", nome: "Sandslash", nivel: 38, tipo: "Terrestre", fraqueza: "Água, Grama e Gelo"},
+                            {num: "075", nome: "Graveler", nivel: 38, tipo: "Pedra / Terrestre", fraqueza: "Água, Grama, Lutador, Terrestre, Metálico e Gelo"},
+                            {num: "095", nome: "Onix", nivel: 38, tipo: "Pedra / Terrestre", fraqueza: "Água, Grama, Lutador, Terrestre, Metálico e Gelo"},
+                            {num: "075", nome: "Graveler", nivel: 38, tipo: "Pedra / Terrestre", fraqueza: "Água, Grama, Lutador, Terrestre, Metálico e Gelo"},
+                            {num: "105", nome: "Marowak", nivel: 38, tipo: "Terrestre", fraqueza: "Água, Grama e Gelo"}
+                        ]
+                    },
+                    {
+                        nome: "Treinador Faixa Preta Atsushi",
+                        pokemons: [
+                            {num: "066", nome: "Machop", nivel: 40, tipo: "Lutador", fraqueza: "Voador, Psíquico e Fada"},
+                            {num: "067", nome: "Machoke", nivel: 40, tipo: "Lutador", fraqueza: "Voador, Psíquico e Fada"}
+                        ]
+                    },
+                    {
+                        nome: "Treinador Domador Jason",
+                        pokemons: [
+                            {num: "111", nome: "Rhyhorn", nivel: 43, tipo: "Terrestre / Pedra", fraqueza: "Água, Grama, Lutador, Terrestre, Metálico e Gelo"}
+                        ]
+                    },
+                    {
+                        nome: "Treinador Gente Boa Warren",
+                        pokemons: [
+                            {num: "105", nome: "Marowak", nivel: 37, tipo: "Terrestre", fraqueza: "Água, Grama e Gelo"},
+                            {num: "105", nome: "Marowak", nivel: 37, tipo: "Terrestre", fraqueza: "Água, Grama e Gelo"},
+                            {num: "111", nome: "Rhyhorn", nivel: 38, tipo: "Terrestre / Pedra", fraqueza: "Água, Grama, Lutador, Terrestre, Metálico e Gelo"},
+                            {num: "030", nome: "Nidorina", nivel: 39, tipo: "Veneno", fraqueza: "Terrestre e Psíquico"},
+                            {num: "031", nome: "Nidoqueen", nivel: 39, tipo: "Veneno / Terrestre", fraqueza: "Água, Gelo, Terrestre e Psíquico"}
+                        ]
+                    },
+                    {
+                        nome: "Treinador Faixa Preta Atsushi",
+                        pokemons: [
+                            {num: "067", nome: "Machoke", nivel: 38, tipo: "Lutador", fraqueza: "Voador, Psíquico e Fada"},
+                            {num: "066", nome: "Machop", nivel: 38, tipo: "Lutador", fraqueza: "Voador, Psíquico e Fada"},
+                            {num: "067", nome: "Machoke", nivel: 38, tipo: "Lutador", fraqueza: "Voador, Psíquico e Fada"}
+                        ]
+                    }
+                ];
 
-                imagens = imagens + '<img width=150 src=https://assets.pokemon.com/assets/cms2/img/pokedex/full/'+pkmn.num+'.png>';
-                pokemons = pokemons + '<br><strong>'+pkmn.nome+'</strong><br>Nível '+nivelPkmn+' / '+pkmn.tipo+' / Ataque '+poderPkmn.atk+'d6 / PVs '+stress(poderPkmn.pv,poderPkmn.pv)+'<br><i>Fraquezas:</i> '+pkmn.fraqueza+'<br><i>Habilidade:</i> '+habil.nome+' ('+habil.tipo+') '+'- '+habil.desc+pokemonConditions()+'<br>';
+                function montarPokemonGinasio(pkmn) {
+                    var nivelPkmn = pkmn.nivel;
+                    var poderPkmn = calculaPoder(pkmn,nivelPkmn);
+                    var nivel = nivelHabilidade(pkmn.nome,Number(nivelPkmn));
+                    var habil = buscaHabilidade(pkmn.nome,Number(nivel));
+
+                    imagens = imagens + '<img width=150 src=https://assets.pokemon.com/assets/cms2/img/pokedex/full/'+pkmn.num+'.png>';
+                    pokemons = pokemons + '<br><strong>'+pkmn.nome+'</strong><br>Nível '+nivelPkmn+' / '+pkmn.tipo+' / Ataque '+poderPkmn.atk+'d6 / PVs '+stress(poderPkmn.pv,poderPkmn.pv)+'<br><i>Fraquezas:</i> '+pkmn.fraqueza+'<br><i>Habilidade:</i> '+habil.nome+' ('+habil.tipo+') '+'- '+habil.desc+pokemonConditions()+'<br>';
+                }
+
+                for (var i = 0; i < treinadores.length; i++) {
+                    imagens = '';
+                    pokemons = '';
+
+                    for (var j = 0; j < treinadores[i].pokemons.length; j++) {
+                        montarPokemonGinasio(treinadores[i].pokemons[j]);
+                    }
+
+                    $('.boxPokemon').prepend(
+                        '<div class="boxNPC"><strong>'+treinadores[i].nome+':</strong><br><center>'+imagens+'</center>'+pokemons+'</div><br>'
+                    );
+                }
+
+                imagens = '';
+                pokemons = '';
+
+                for (var k = 0; k < lider.pokemons.length; k++) {
+                    montarPokemonGinasio(lider.pokemons[k]);
+                }
 
                 $('.boxPokemon').prepend(
                     '<center><img style="vertical-align: bottom;" width=60 src='+lider.imginsignia+'> <img height=284 src='+lider.imglider+'></center>'+
                     '<br><strong>Líder: </strong>'+lider.lider+
                     '<br><strong>Insígnia: </strong>'+lider.insignia+
                     '<center>'+imagens+'</center>'+pokemons+
-                '</div><br>');
-
-                imagens = '';
-                pokemons = '';
-
-                desafiante = {
-                    pokemons: [
-                    ]
-                };
-
-                nomeDesafiante = '';
-                pkmn = desafiante.pokemons[0];
-                nivelPkmn = desafiante.pokemons[0].nivel;
-                poderPkmn = calculaPoder(pkmn,nivelPkmn);
-                nivel = nivelHabilidade(pkmn.nome,Number(nivelPkmn));
-                habil = buscaHabilidade(pkmn.nome,Number(nivel));
-
-                imagens = imagens + '<img width=150 src=https://assets.pokemon.com/assets/cms2/img/pokedex/full/'+pkmn.num+'.png>';
-                pokemons = pokemons + '<br><strong>'+pkmn.nome+'</strong><br>Nível '+nivelPkmn+' / '+pkmn.tipo+' / Ataque '+poderPkmn.atk+'d6 / PVs '+stress(poderPkmn.pv,poderPkmn.pv)+'<br><i>Fraquezas:</i> '+pkmn.fraqueza+'<br><i>Habilidade:</i> '+habil.nome+' ('+habil.tipo+') '+'- '+habil.desc+pokemonConditions()+'<br>';
-
-                $('.boxPokemon').prepend('<div class="boxNPC"><strong>'+nomeDesafiante+':</strong><br><center>'+imagens+'</center>'+pokemons+'</div><br>');
+                    '</div><br>'
+                );
 
                 $('.boxPokemon').prepend(
-                '<div class="boxNPC">'+
-                  '<h5 style="background-color: #ccc; border-radius: 5px; padding: 5px;"> <i class="fa fa-star"></i> Derrote todos os treinadores antes da Líder</h5>'+
-                '</div>');
+                    '<div class="boxNPC">'+
+                      '<h5 style="background-color: #ccc; border-radius: 5px; padding: 5px;"> <i class="fa fa-star"></i> Derrote todos os treinadores antes de desafiar Giovanni</h5>'+
+                    '</div>'
+                );
 
                 break;
             case "Lorelei":
